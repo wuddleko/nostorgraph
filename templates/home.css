@@ -1984,6 +1984,12 @@
             .relays-page .relay-count-row .relay-reshuffle {
                 width: 16px;
                 height: 16px;
+                min-width: 16px;
+                min-height: 16px;
+                flex: none;
+                overflow: visible;
+                appearance: none;
+                -webkit-appearance: none;
             }
 
             .sidebar-relays .relay-count-row .relay-reshuffle {
@@ -2008,8 +2014,26 @@
                 line-height: 1;
             }
 
-            .relay-count-row svg {
+            .relay-count-row svg,
+            .relay-count-row img.relay-wheel {
                 display: block;
+                width: 16px;
+                height: 16px;
+                flex: none;
+            }
+
+            html[data-theme="dark"] .relay-count-row img.relay-wheel {
+                filter: invert(1);
+            }
+
+            @media (prefers-color-scheme: dark) {
+                html:not([data-theme="light"]) .relay-count-row img.relay-wheel {
+                    filter: invert(1);
+                }
+            }
+
+            .relay-reshuffle-quiet img.relay-wheel {
+                opacity: 0.55;
             }
 
             .sidebar .relay-count-row button:hover,

@@ -163,10 +163,14 @@ fn nojs_count_row(total: usize, floor: usize, csrf: &str) -> String {
         <button type=\"submit\" class=\"relay-count-up\" name=\"action\" value=\"up\" aria-label=\"More relays\"{up_disabled}>{up}</button>\n\
         </span>\n\
         </form>\n",
-        icon = reshuffle_icon(),
+        icon = nojs_wheel(),
         up = count_mark(true),
         down = count_mark(false),
     )
+}
+
+fn nojs_wheel() -> &'static str {
+    r#"<img class="relay-wheel" alt="" width="16" height="16" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M20 12a8 8 0 1 1-2.2-5.6'/%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M20 4v5h-5'/%3E%3C/svg%3E" />"#
 }
 
 fn hidden_csrf(token: &str) -> String {

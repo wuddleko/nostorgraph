@@ -64,6 +64,10 @@ temp/
 # Local development and testing
 *.local
 .scratch/
+
+# Private half of the apt archive key. The public half is
+# packaging/apt/ntgraph-archive-keyring.asc.
+/packaging/apt/ntgraph-archive-key.private.asc
 test_output/
 debug_output/
 /logo-proposals/
